@@ -3,7 +3,7 @@
 #include <cmath>
 #include <random>
 #include <stdexcept>
-#include "neuroforge/layers/layer.hpp"
+#include "neuroforge/layers/Layer.hpp"
 class Dense : public Layer {
 public:
     Dense(Eigen::Index inputSize, Eigen::Index outputSize, unsigned int seed = std::random_device{}())
@@ -24,8 +24,8 @@ public:
     Eigen::Index inputSize() const { return inputSize_; }
     Eigen::Index outputSize() const { return outputSize_; }
 
-    Parameter& weights() { return weights_; }
-    Parameter& bias() { return bias_; }
+   const Parameter& weights() const { return weights_; }
+const Parameter& bias() const { return bias_; }
 private:
     void initialize(unsigned int seed) {
         std::mt19937 rng(seed);
