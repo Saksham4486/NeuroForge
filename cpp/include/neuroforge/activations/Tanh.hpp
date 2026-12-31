@@ -1,5 +1,5 @@
 #pragma once
-#include "activation.hpp"
+#include "Activation.hpp"
 class Tanh : public Activation {
 public:
     Eigen::MatrixXd forward(const Eigen::MatrixXd& input) override {
