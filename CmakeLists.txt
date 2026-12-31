@@ -1,4 +1,3 @@
-
 cmake_minimum_required(VERSION 3.20)
 
 project(NeuroForge LANGUAGES CXX)
@@ -11,5 +10,6 @@ add_executable(neuroforge
 )
 
 target_include_directories(neuroforge PRIVATE
-    "C:\\Libraries\\eigen-5.0.1"
+    "${CMAKE_CURRENT_SOURCE_DIR}/cpp/include"
+    "C:/Libraries/eigen-5.0.1"
 )

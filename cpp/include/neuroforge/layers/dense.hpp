@@ -5,17 +5,34 @@
 #include <stdexcept>
 #include "neuroforge/layers/Layer.hpp"
 class Dense : public Layer {
+private:
+    static Eigen::Index validateDimension(Eigen::Index size) {
+        if (size <= 0) {
+            throw std::invalid_argument(
+                "Dense: dimensions must be positive"
+            );
+        }
+
+        return size;
+    }
 public:
-    Dense(Eigen::Index inputSize, Eigen::Index outputSize, unsigned int seed = std::random_device{}())
-        : inputSize_(inputSize),
-          outputSize_(outputSize),
-          weights_(inputSize, outputSize),
-          bias_(1, outputSize) {
+    Dense(Eigen::Index inputSize,
+          Eigen::Index outputSize,
+          unsigned int seed = std::random_device{}())
+
+        : inputSize_(validateDimension(inputSize)),
+          outputSize_(validateDimension(outputSize)),
+          weights_(inputSize_, outputSize_),
+          bias_(1, outputSize_) {
+
         initialize(seed);
     }
     Eigen::MatrixXd forward(const Eigen::MatrixXd& input) override {
         if (input.cols() != inputSize_) {
             throw std::invalid_argument("Dense::forward: input has wrong number of columns");
+        }
+        if (input.rows() == 0) {
+            throw std::invalid_argument("Dense::forward: input cannot be empty");
         }
         Eigen::MatrixXd output = input * weights_.value;
         output.rowwise() += bias_.value.row(0);
