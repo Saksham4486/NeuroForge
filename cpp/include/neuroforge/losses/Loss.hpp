@@ -4,5 +4,6 @@ class Loss
 {
     public:
         virtual ~Loss() = default;
-        virtual double forward(const Eigen::MatrixXd& input, const Eigen::MatrixXd& target) const = 0;
+        virtual double forward(const Eigen::MatrixXd& predictions, const Eigen::MatrixXd& targets) const = 0;
+        virtual Eigen::MatrixXd backward(const Eigen::MatrixXd& predictions, const Eigen::MatrixXd& targets)const=0;
 };
