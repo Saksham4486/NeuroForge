@@ -20,17 +20,17 @@ target_include_directories(neuroforge PRIVATE
 include(CTest)
 
 if(BUILD_TESTING)
-    add_executable(test_dense
-    tests/cpp/test_dense.cpp
+   add_executable(test_activations
+    tests/cpp/test_activations.cpp
 )
 
-target_include_directories(test_dense PRIVATE
+target_include_directories(test_activations PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/cpp/include"
     "C:/Libraries/eigen-5.0.1"
 )
 
 add_test(
-    NAME DenseTests
-    COMMAND test_dense
+    NAME ActivationTests
+    COMMAND test_activations
 )
 endif()
